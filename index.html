@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Model Paper Test · Saurabh Sir · Vidyakul</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#eef0fb;font:16px/1.5 system-ui,sans-serif;color:#312e81}
+#l{text-align:center;padding:24px}
+#l b{display:block;font-size:20px;margin-bottom:6px}
+button{margin-top:14px;padding:12px 22px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font-size:16px}
+</style>
+</head>
+<body>
+<div id="l"><b>Model Paper Test khul raha hai…</b><span id="m">2–5 second ruko</span></div>
+<script>
+// Vidyakul Model Paper Test — app server se aati hai, isliye yahan kuch badalne ki zarurat nahi
+var API = 'https://script.google.com/macros/s/AKfycbzHXOWp94drrWZYt1CS9bo-FI8Vehg_fXwixAGzedJFvzbLCzC87Fgo-7iKXlaIKlL3Hw/exec';
+function load(n) {
+  fetch(API + '?app=mock&raw=1&t=' + Date.now())
+    .then(function (r) { return r.text(); })
+    .then(function (h) {
+      if (h.indexOf('__BASE') < 0) throw new Error('bad');
+      document.open(); document.write(h); document.close();
+    })
+    .catch(function () {
+      if (n < 3) { document.getElementById('m').textContent = 'Net slow hai, dobara koshish ho rahi hai…'; setTimeout(function () { load(n + 1); }, 2500); return; }
+      document.getElementById('l').innerHTML = '<b>Page nahi khula</b>Internet check karo aur dobara kholo.<br><button onclick="location.reload()">Dobara kholo</button>';
+    });
+}
+load(0);
+</script>
+</body>
+</html>
