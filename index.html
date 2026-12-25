@@ -34,30 +34,36 @@ button{padding:12px 22px;border:0;border-radius:12px;background:#fff;color:#4338
 <div id="m"></div>
 <script>
 var API = 'https://script.google.com/macros/s/AKfycbzHXOWp94drrWZYt1CS9bo-FI8Vehg_fXwixAGzedJFvzbLCzC87Fgo-7iKXlaIKlL3Hw/exec';
-var T0 = Date.now(), MIN = 1500;
+var T0 = Date.now(), shownAt = 0, app = null, done = false;
+function $(i) { return document.getElementById(i); }
 function show(d) {
-  if (!d || !d.logo) return;
-  var a = document.getElementById('lg'), b = document.getElementById('ph');
-  a.onload = function () { a.className = 'on'; }; b.onload = function () { b.className = 'on'; };
-  a.src = d.logo; b.src = d.photo;
+  if (!d || !d.logo || shownAt) return;
+  var a = $('lg'), b = $('ph'), n = 0;
+  var ok = function () { if (++n === 2) { a.className = b.className = 'on'; shownAt = Date.now(); go(); } };
+  a.onload = ok; b.onload = ok; a.src = d.logo; b.src = d.photo;
+}
+function go() {   // app tab kholo jab app aa jaye + photo kam se kam 1.5 sec dikh chuki ho (photo na aaye to 5 sec baad)
+  if (done || !app) return;
+  var now = Date.now(), wait = shownAt ? Math.max(0, shownAt + 1500 - now) : Math.max(0, T0 + 5000 - now);
+  if (wait > 0) { setTimeout(go, wait); return; }
+  done = true; document.open(); document.write(app); document.close();
 }
 try { show(JSON.parse(localStorage.getItem('vk_img') || 'null')); } catch (e) {}
-window.__IMGCB = function () { try { if (!document.getElementById('lg').src) show(window.__IMG); localStorage.setItem('vk_img', JSON.stringify(window.__IMG)); } catch (e) {} };
+fetch(API + '?img=1').then(function (r) { return r.text(); }).then(function (t) {
+  var m = t.match(/^window\.__IMG=([\s\S]*?);if\(/); if (!m) return;
+  var d = JSON.parse(m[1]); try { localStorage.setItem('vk_img', JSON.stringify(d)); } catch (e) {} show(d);
+}).catch(function () {});
 function load(n) {
   fetch(API + '?app=mock&raw=1&t=' + Date.now())
     .then(function (r) { return r.text(); })
-    .then(function (h) {
-      if (h.indexOf('__BASE') < 0) throw new Error('bad');
-      setTimeout(function () { document.open(); document.write(h); document.close(); }, Math.max(0, MIN - (Date.now() - T0)));
-    })
+    .then(function (h) { if (h.indexOf('__BASE') < 0) throw new Error('bad'); app = h; go(); })
     .catch(function () {
-      if (n < 3) { document.getElementById('m').textContent = 'Net slow hai, dobara koshish ho rahi hai…'; setTimeout(function () { load(n + 1); }, 2500); return; }
-      document.getElementById('sp').style.display = 'none';
-      document.getElementById('m').innerHTML = 'Page nahi khula — internet check karo.<br><br><button onclick="location.reload()">Dobara kholo</button>';
+      if (n < 3) { $('m').textContent = 'Net slow hai, dobara koshish ho rahi hai…'; setTimeout(function () { load(n + 1); }, 2500); return; }
+      $('sp').style.display = 'none';
+      $('m').innerHTML = 'Page nahi khula — internet check karo.<br><br><button onclick="location.reload()">Dobara kholo</button>';
     });
 }
 load(0);
 </script>
-<script src="https://script.google.com/macros/s/AKfycbzHXOWp94drrWZYt1CS9bo-FI8Vehg_fXwixAGzedJFvzbLCzC87Fgo-7iKXlaIKlL3Hw/exec?img=1" async></script>
 </body>
 </html>
