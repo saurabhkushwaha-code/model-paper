@@ -3,32 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#312e81">
 <title>Model Paper Test · Saurabh Sir · Vidyakul</title>
+<link rel="preconnect" href="https://script.google.com">
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#eef0fb;font:16px/1.5 system-ui,sans-serif;color:#312e81}
-#l{text-align:center;padding:24px}
-#l b{display:block;font-size:20px;margin-bottom:6px}
-button{margin-top:14px;padding:12px 22px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font-size:16px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;
+  background:radial-gradient(circle at 50% 30%,#6d5dfc 0%,#4338ca 45%,#1e1b4b 100%);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+.logo{width:120px;height:120px;border-radius:28px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.logo img{width:96px;height:96px;object-fit:contain}
+.ph{width:min(62vw,260px);height:min(62vw,260px);border-radius:50%;padding:6px;background:linear-gradient(135deg,#fde68a,#f472b6,#a78bfa);box-shadow:0 0 0 6px rgba(255,255,255,.15),0 20px 50px rgba(0,0,0,.35)}
+.ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#c7d2fe;display:block}
+img{opacity:0;transition:opacity .35s}
+img.on{opacity:1}
+h1{margin:4px 0 0;font-size:30px;letter-spacing:.5px}
+p{margin:0;font-size:16px;opacity:.85}
+.sp{width:46px;height:46px;border-radius:50%;border:5px solid rgba(255,255,255,.25);border-top-color:#fff;animation:r .8s linear infinite;margin-top:6px}
+@keyframes r{to{transform:rotate(360deg)}}
+#m{font-size:14px;opacity:.8;min-height:20px}
+button{padding:12px 22px;border:0;border-radius:12px;background:#fff;color:#4338ca;font-size:16px;font-weight:700}
 </style>
 </head>
 <body>
-<div id="l"><b>Model Paper Test khul raha hai…</b><span id="m">2–5 second ruko</span></div>
+<div class="logo"><img id="lg" alt="Vidyakul"></div>
+<div class="ph"><img id="ph" alt="Saurabh Sir"></div>
+<h1>Saurabh Sir</h1>
+<p>Model Paper Test · Bihar Board 12th</p>
+<div class="sp" id="sp"></div>
+<div id="m"></div>
 <script>
-// Vidyakul Model Paper Test — app server se aati hai, isliye yahan kuch badalne ki zarurat nahi
 var API = 'https://script.google.com/macros/s/AKfycbzHXOWp94drrWZYt1CS9bo-FI8Vehg_fXwixAGzedJFvzbLCzC87Fgo-7iKXlaIKlL3Hw/exec';
+var T0 = Date.now(), MIN = 1500;
+function show(d) {
+  if (!d || !d.logo) return;
+  var a = document.getElementById('lg'), b = document.getElementById('ph');
+  a.onload = function () { a.className = 'on'; }; b.onload = function () { b.className = 'on'; };
+  a.src = d.logo; b.src = d.photo;
+}
+try { show(JSON.parse(localStorage.getItem('vk_img') || 'null')); } catch (e) {}
+window.__IMGCB = function () { try { if (!document.getElementById('lg').src) show(window.__IMG); localStorage.setItem('vk_img', JSON.stringify(window.__IMG)); } catch (e) {} };
 function load(n) {
   fetch(API + '?app=mock&raw=1&t=' + Date.now())
     .then(function (r) { return r.text(); })
     .then(function (h) {
       if (h.indexOf('__BASE') < 0) throw new Error('bad');
-      document.open(); document.write(h); document.close();
+      setTimeout(function () { document.open(); document.write(h); document.close(); }, Math.max(0, MIN - (Date.now() - T0)));
     })
     .catch(function () {
       if (n < 3) { document.getElementById('m').textContent = 'Net slow hai, dobara koshish ho rahi hai…'; setTimeout(function () { load(n + 1); }, 2500); return; }
-      document.getElementById('l').innerHTML = '<b>Page nahi khula</b>Internet check karo aur dobara kholo.<br><button onclick="location.reload()">Dobara kholo</button>';
+      document.getElementById('sp').style.display = 'none';
+      document.getElementById('m').innerHTML = 'Page nahi khula — internet check karo.<br><br><button onclick="location.reload()">Dobara kholo</button>';
     });
 }
 load(0);
 </script>
+<script src="https://script.google.com/macros/s/AKfycbzHXOWp94drrWZYt1CS9bo-FI8Vehg_fXwixAGzedJFvzbLCzC87Fgo-7iKXlaIKlL3Hw/exec?img=1" async></script>
 </body>
 </html>
