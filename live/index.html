@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#312e81">
+<title>Live OMR · Saurabh Sir · Vidyakul</title>
+<link rel="preconnect" href="https://script.google.com">
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 30%,#6d5dfc 0%,#4338ca 45%,#1e1b4b 100%);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+h1{margin:0;font-size:30px;letter-spacing:.5px}p{margin:0;opacity:.85}
+.sp{width:46px;height:46px;border-radius:50%;border:5px solid rgba(255,255,255,.25);border-top-color:#fff;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+#m{font-size:14px;opacity:.8;min-height:20px}
+button{padding:12px 22px;border:0;border-radius:12px;background:#fff;color:#4338ca;font-size:16px;font-weight:700}
+</style>
+</head>
+<body>
+<h1>Saurabh Sir</h1>
+<p>LIVE OMR · Class 12th Physics · Vidyakul</p>
+<div class="sp" id="sp"></div>
+<div id="m"></div>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbzHXOWp94drrWZYt1CS9bo-FI8Vehg_fXwixAGzedJFvzbLCzC87Fgo-7iKXlaIKlL3Hw/exec';
+var Q = location.search ? '&' + location.search.slice(1).replace(/(^|&)(app|page|raw)=[^&]*/g, '') : '';
+function $(i) { return document.getElementById(i); }
+function load(n) {
+  fetch(API + '?app=srb&raw=1' + Q + '&t=' + Date.now())
+    .then(function (r) { return r.text(); })
+    .then(function (h) { if (h.indexOf('__BASE') < 0) throw new Error('bad'); document.open(); document.write(h); document.close(); })
+    .catch(function () {
+      if (n < 4) { $('m').textContent = 'Net slow hai, dobara koshish ho rahi hai…'; setTimeout(function () { load(n + 1); }, 2500); return; }
+      $('sp').style.display = 'none';
+      $('m').innerHTML = 'Page nahi khula — internet check karo.<br><br><button onclick="location.reload()">Dobara kholo</button>';
+    });
+}
+load(0);
+</script>
+</body>
+</html>
